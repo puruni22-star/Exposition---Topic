@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드가 스타트업 1,000개를 죽였다? — Claude 앱 안내서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FAF8F4; --paper:#FFFFFF; --ink:#1F1E1C; --ink2:#4A4740; --mute:#8A857B; --line:#E7E2D8;
+  --accent:#C2603E; --accent-d:#9E4529; --accent-t:#F6E6DE; --sage:#4F6B58; --sage-t:#E8EFE9;
+  --sky:#3E5C7E; --sky-t:#E7EDF4; --gold:#B5862A; --gold-t:#F7EFD9;
+  --nav-h:60px; --w:760px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:17.5px;line-height:1.85;letter-spacing:-0.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* 상단 내비게이션 */
+.topnav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(250,248,244,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1180px;margin:0 auto;height:100%;display:flex;align-items:center;gap:22px;padding:0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink2);padding:7px 11px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:#EFEAE0}
+.links a.on{background:var(--ink);color:#fff}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;transition:width .1s linear}
+
+/* 표지 */
+.hero{position:relative;overflow:hidden;background:#1F1E1C;color:#F4EFE6}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 10%,rgba(194,96,62,.55),transparent 60%),radial-gradient(700px 400px at 5% 100%,rgba(79,107,88,.45),transparent 60%)}
+.hero .in{position:relative;max-width:1000px;margin:0 auto;padding:110px 24px 90px}
+.hero .k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:#F0B49C;border:1px solid rgba(240,180,156,.4);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,6.4vw,68px);line-height:1.15;letter-spacing:-0.035em;margin:26px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:#F0956F}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:#D9D2C5;max-width:640px;margin:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:44px;font-size:14px;color:#B7AFA2}
+.hero .meta b{color:#F4EFE6;font-weight:600;margin-left:6px}
+.hero .meta a{color:#F0B49C;text-decoration:none;border-bottom:1px solid rgba(240,180,156,.4)}
+
+/* 본문 */
+main{max-width:var(--w);margin:0 auto;padding:30px 24px 60px}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin:-60px 0 40px;position:relative;box-shadow:0 20px 50px -30px rgba(31,30,28,.35)}
+.toc h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;color:var(--mute);font-weight:700}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.toc li{break-inside:avoid}
+.toc a{display:flex;gap:12px;text-decoration:none;font-size:15px;padding:7px 0;border-bottom:1px dashed var(--line);line-height:1.5}
+.toc a:hover{color:var(--accent)}
+.toc a span{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;min-width:22px}
+.editor{font-size:14.5px;color:var(--ink2);background:#F3EFE7;border-radius:14px;padding:16px 20px;margin:0 0 30px;line-height:1.75}
+
+.sec{padding:64px 0 10px;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:20px}
+.sec-h{display:flex;gap:20px;align-items:flex-start;margin-bottom:26px}
+.sec-num{font-size:52px;font-weight:800;line-height:1;color:var(--accent);letter-spacing:-0.04em;min-width:70px;font-variant-numeric:tabular-nums}
+.sec-k{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:4px 0 6px}
+h2{font-size:clamp(25px,3.6vw,32px);line-height:1.3;letter-spacing:-0.03em;margin:0;font-weight:800}
+h3{font-size:20px;margin:40px 0 14px;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--accent)}
+p{margin:0 0 18px}
+.lead{font-size:20px;line-height:1.8;color:var(--ink);font-weight:500;padding-left:18px;border-left:3px solid var(--accent)}
+
+.steps{list-style:none;padding:0;margin:8px 0 26px;display:grid;gap:12px}
+.steps li{display:flex;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:2px}
+.steps strong{display:block;font-size:17px;margin-bottom:2px}
+.steps p{margin:0;color:var(--ink2);font-size:16px;line-height:1.75}
+
+.bullets{padding:0;margin:0 0 22px;list-style:none}
+.bullets li{position:relative;padding-left:22px;margin:8px 0}
+.bullets li::before{content:"";position:absolute;left:4px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+.prompt{margin:22px 0 28px;background:#262421;color:#F4EFE6;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,0,0,.6)}
+.prompt figcaption{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:13px;font-weight:600;color:#B7AFA2;border-bottom:1px solid #3A3733}
+.prompt .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(194,96,62,.25)}
+.prompt .copy{margin-left:auto;background:transparent;border:1px solid #4A4640;color:#D9D2C5;font:inherit;font-size:12px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.prompt .copy:hover{border-color:var(--accent);color:#fff}
+.prompt blockquote{margin:0;padding:20px 22px 22px;font-size:17px;line-height:1.8}
+
+.note{border-radius:16px;padding:20px 22px;margin:24px 0;border:1px solid}
+.note-h{display:flex;align-items:center;gap:9px;font-weight:800;margin-bottom:6px}
+.note-i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff}
+.note p{margin:0;font-size:16.5px;line-height:1.8}
+.note-key{background:var(--accent-t);border-color:#EBCDBE}.note-key .note-i{background:var(--accent)}.note-key .note-h{color:var(--accent-d)}
+.note-info{background:var(--sky-t);border-color:#D2DDE9}.note-info .note-i{background:var(--sky)}.note-info .note-h{color:var(--sky)}
+.note-tip{background:var(--sage-t);border-color:#D3E0D6}.note-tip .note-i{background:var(--sage)}.note-tip .note-h{color:var(--sage)}
+
+.stats{display:grid;gap:12px;margin:26px 0}
+.stats.n4{grid-template-columns:repeat(4,1fr)}.stats.n3{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+.stat-v{font-size:24px;font-weight:800;letter-spacing:-0.03em;color:var(--accent);line-height:1.3}
+.stat-l{font-size:13.5px;color:var(--mute);margin-top:4px}
+
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:24px 0 10px}
+.cmp{border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.cmp ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.75}
+.cmp-h{font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+.cmp-old{background:#F1EEE8;color:var(--ink2)}
+.cmp-new{background:var(--paper);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-t)}
+.cmp-new .cmp-h{color:var(--accent)}
+.cmp-arrow{display:grid;place-items:center;font-size:24px;color:var(--accent);font-weight:700}
+
+.tbl-wrap{overflow-x:auto;margin:22px 0 28px;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+th{background:var(--ink);color:#fff;text-align:left;font-weight:700;padding:13px 16px;font-size:14px}
+td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FBF9F5}
+td:first-child{font-weight:700;color:var(--ink)}
+
+.pull{margin:34px 0;padding:6px 0 6px 26px;border-left:4px solid var(--accent);font-size:22px;line-height:1.6;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
+
+.check{list-style:none;padding:0;margin:10px 0 26px;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;font-size:16px;line-height:1.6;transition:background .2s}
+.check input{appearance:none;flex:none;width:20px;height:20px;border:2px solid #C9C2B5;border-radius:6px;margin-top:2px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--sage);border-color:var(--sage)}
+.check input:checked::after{content:"✓";color:#fff;font-size:13px;font-weight:800}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+
+.gloss{margin:10px 0 0;display:grid;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.gloss div:first-child{border-top:0}
+.gloss dt{font-weight:700;font-size:15.5px}
+.gloss dd{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.7}
+
+.sec-extra{margin-top:50px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px 34px 20px}
+.sec-extra .sec-num{color:var(--sage)}
+.sec-extra h3::before{background:var(--sage)}
+.sec-extra th{background:var(--sage)}
+
+footer{border-top:1px solid var(--line);margin-top:60px;padding:34px 24px 60px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.8}
+footer a{color:var(--accent);text-decoration:none}
+.totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .brand span{display:none}
+  .hero .in{padding:80px 20px 80px}
+  .toc ol{columns:1}
+  .toc{padding:22px}
+  .stats.n4{grid-template-columns:repeat(2,1fr)}
+  .stats.n3{grid-template-columns:1fr 1fr 1fr}
+  .stat-v{font-size:19px}
+  .sec-h{gap:14px}.sec-num{font-size:38px;min-width:50px}
+  .compare{grid-template-columns:1fr}.cmp-arrow{transform:rotate(90deg);height:20px}
+  .gloss div{grid-template-columns:1fr;gap:2px}
+  .sec-extra{padding:30px 20px 10px}
+  .lead{font-size:18px}.pull{font-size:19px}
+}
+@media print{
+  .topnav,.totop,.prompt .copy{display:none}
+  body{background:#fff;font-size:11pt}
+  .hero{background:#1F1E1C !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sec{break-inside:auto}.steps li,.note,.prompt,.stat,table{break-inside:avoid}
+  .toc{margin-top:20px;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="문서 목차">
+  <div class="in">
+    <a class="brand" href="#top"><i>C</i><span>Claude 앱 안내서</span></a>
+    <div class="links"><a href="#summary" data-id="summary">한눈에</a><a href="#what" data-id="what">Claude 앱</a><a href="#pet" data-id="pet">데스크톱 펫</a><a href="#assistant" data-id="assistant">나만의 비서</a><a href="#case" data-id="case">해외 사례</a><a href="#editor" data-id="editor">영상 편집</a><a href="#why" data-id="why">왜 1,000개</a><a href="#money" data-id="money">수익화</a><a href="#start" data-id="start">시작하기</a><a href="#ministry" data-id="ministry">목회 적용</a></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <span class="k">영상 정리 · AI 활용 안내서</span>
+    <h1>클로드가 <em>스타트업 1,000개</em>를<br>죽였다?</h1>
+    <p class="sub">말 한마디로 만드는 나만의 프로그램, Claude 앱 — 만들기부터 수익화까지</p>
+    <div class="meta">
+      <span>원본 영상<b><a href="https://www.youtube.com/watch?v=ZrXrV3Uw_J4" target="_blank" rel="noopener">잼피디의 바이브코딩 아카데미</a></b></span>
+      <span>정리<b>2026년 12월 6일</b></span>
+      <span>읽는 시간<b>약 12분</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toc"><h4>CONTENTS</h4><ol><li><a href="#summary"><span>00</span>한눈에 보기</a></li><li><a href="#what"><span>01</span>Claude 앱이란 무엇인가</a></li><li><a href="#pet"><span>02</span>실습 1 · 화면 위를 걷는 작은 친구</a></li><li><a href="#assistant"><span>03</span>실습 2 · 장난감을 ‘나만의 비서’로</a></li><li><a href="#case"><span>04</span>해외 사례 · 아침을 여는 ‘데일리 브리프’</a></li><li><a href="#editor"><span>05</span>실습 3 · 가장 귀찮은 일을 맡기다</a></li><li><a href="#why"><span>06</span>왜 “스타트업 1,000개를 죽였다”는 말이 나왔을까</a></li><li><a href="#money"><span>07</span>이것으로 어떻게 돈을 벌 수 있을까</a></li><li><a href="#start"><span>08</span>정리 · 오늘 바로 시작해 보세요</a></li><li><a href="#ministry"><span>+</span>덧붙임 · 교회와 목회 현장에서는 이렇게</a></li></ol></div>
+  <p class="editor"><b>읽기 전에 —</b> 이 문서는 위 영상의 내용을 누구나 읽기 쉽도록 다시 정리한 해설본입니다. 영상 속 말투와 순서를 매끄럽게 다듬었고, 클로드에게 하는 요청 문장은 영상의 설명을 바탕으로 재구성했습니다. 영상에서 실제로 쓴 원문 프롬프트는 영상의 고정 댓글에서 확인할 수 있습니다.</p>
+  
+<section id="summary" class="sec">
+  <header class="sec-h"><div class="sec-num">00</div><div><div class="sec-k">Summary</div><h2>한눈에 보기</h2></div></header>
+  <p class="lead">제 컴퓨터 화면 아래에는 작은 친구가 하나 삽니다. 마우스를 가까이 가져가면 저를 쳐다보고, 회의 5분 전이면 말풍선으로 먼저 알려 주며, 새 메일이 오면 내용을 간단히 정리해 줍니다. 촬영한 영상을 넣어 주면 컷 편집을 마치고 쇼츠까지 만들어 주는 프로그램도 있습니다. 놀라운 점은 이 두 프로그램 모두 어디서 내려받은 것이 아니라, 클로드에게 말로 부탁해 직접 만든 앱이라는 사실입니다. 코드는 단 한 줄도 직접 쓰지 않았습니다.</p>
+  <p>최근 Anthropic이 클로드로 만든 결과물을 내 컴퓨터에 ‘앱’으로 설치할 수 있게 하자, 해외에서는 “Anthropic이 스타트업 1,000개를 죽였다”는 말까지 나올 만큼 반응이 뜨겁습니다. 이 문서는 Claude 앱이 무엇인지, 어떻게 만들고 설치하는지, 그리고 이것으로 어떻게 수익을 낼 수 있는지를 차례로 정리합니다.</p>
+  <div class="stats n4"><div class="stat"><div class="stat-v">0줄</div><div class="stat-l">직접 작성한 코드</div></div><div class="stat"><div class="stat-v">클릭 1번</div><div class="stat-l">‘앱으로 설치’면 끝</div></div><div class="stat"><div class="stat-v">모든 요금제</div><div class="stat-l">무료 요금제 포함</div></div><div class="stat"><div class="stat-v">Mac · Windows</div><div class="stat-l">두 운영체제 모두 지원</div></div></div>
+  <aside class="note note-key"><div class="note-h"><span class="note-i" aria-hidden="true">★</span>이 문서의 핵심 세 가지</div><p>① 클로드가 만든 결과물(아티팩트)을 이제 클릭 한 번으로 내 컴퓨터 앱으로 설치할 수 있습니다.<br>② 커넥터로 Gmail·구글 캘린더 같은 서비스를 연결하면, 귀여운 장난감이 쓸모 있는 ‘나만의 비서’가 됩니다.<br>③ 앞으로는 앱을 만드는 기술보다 ‘사람들이 어디서 불편을 느끼는지’ 아는 눈이 더 중요해집니다.</p></aside>
+</section>
+
+<section id="what" class="sec">
+  <header class="sec-h"><div class="sec-num">01</div><div><div class="sec-k">From Artifact to App</div><h2>Claude 앱이란 무엇인가</h2></div></header>
+  <p>클로드에게 프로그램을 하나 만들어 달라고 하면, 대화 화면 오른쪽에 결과물이 나타납니다. 이것을 ‘아티팩트(Artifact)’라고 부릅니다. 지금까지는 이 결과물을 다시 쓰려면 매번 클로드를 열고, 그 결과물을 만들었던 대화를 찾아 들어가야 했습니다.</p>
+  <p>이제는 다릅니다. 아티팩트를 내 컴퓨터에 곧바로 설치할 수 있게 되었습니다. 설치하면 바탕 화면에 아이콘이 생기고, 시작 메뉴에서도 찾을 수 있으며, 두 번 클릭하면 여느 프로그램처럼 바로 실행됩니다.</p>
+  <div class="compare"><div class="cmp cmp-old"><div class="cmp-h">지금까지</div><ul><li>클로드를 연다</li><li>예전 대화를 찾아 들어간다</li><li>오른쪽 화면에서 결과물을 다시 쓴다</li></ul></div><div class="cmp-arrow" aria-hidden="true">→</div><div class="cmp cmp-new"><div class="cmp-h">이제부터</div><ul><li>바탕 화면 아이콘을 두 번 클릭한다</li><li>일반 프로그램처럼 바로 실행된다</li><li>시작 메뉴에서도 찾을 수 있다</li></ul></div></div>
+  <h3>설치 방법</h3>
+  <ol class="steps"><li><span class="step-n">1</span><div><strong>아티팩트 제목 누르기</strong><p>클로드가 만든 결과물 위쪽의 제목을 누릅니다.</p></div></li><li><span class="step-n">2</span><div><strong>‘앱으로 설치’ 선택</strong><p>메뉴에서 ‘앱으로 설치’를 누르면 설치가 끝납니다.</p></div></li><li><span class="step-n">3</span><div><strong>바탕 화면에서 실행</strong><p>필요하면 ‘바탕 화면으로 내보내기’를 눌러 아이콘을 만들고, 두 번 클릭해 실행합니다.</p></div></li></ol>
+  <aside class="note note-info"><div class="note-h"><span class="note-i" aria-hidden="true">ⓘ</span>알아 두세요</div><p>• 무료 요금제를 포함한 모든 요금제에서 사용할 수 있습니다.<br>• Mac과 Windows 모두 지원합니다.<br>• ‘앱으로 설치’ 버튼이 보이지 않는다면 클로드 데스크톱 앱을 최신 버전으로 업데이트하세요.</p></aside>
+</section>
+
+<section id="pet" class="sec">
+  <header class="sec-h"><div class="sec-num">02</div><div><div class="sec-k">Hands-on · Desktop Pet</div><h2>실습 1 · 화면 위를 걷는 작은 친구</h2></div></header>
+  <p>첫 번째로 만들 것은 화면 아래를 돌아다니는 캐릭터, 이른바 ‘데스크톱 펫’입니다. 해외의 한 유튜버가 만든 데스크톱 펫을 참고했습니다. 클로드를 열고 이렇게 요청해 봅니다.</p>
+  <figure class="prompt"><figcaption><span class="dot"></span>클로드에게 이렇게 말해 보세요<button class="copy" type="button" aria-label="요청 문장 복사">복사</button></figcaption><blockquote>화면 아래쪽을 걸어 다니는 주황색 캐릭터를 만들어 줘. 마우스를 가까이 가져가면 나를 쳐다보고, 클릭하면 응원 한마디를 해 줘.</blockquote></figure>
+  <p>잠시 뒤 오른쪽에 앱이 하나 만들어집니다. 마우스 커서를 움직이면 캐릭터의 눈이 따라 움직이고, 클릭하면 폴짝 뛰면서 응원의 말을 건넵니다. 이제 이 캐릭터를 앱으로 설치합니다. 아티팩트 제목을 누르고 ‘앱으로 설치’를 누른 뒤, ‘바탕 화면으로 내보내기’를 클릭하면 끝입니다.</p>
+  <blockquote class="pull">말 몇 마디로 앱을 만들고, 설치까지 마쳤습니다.</blockquote>
+</section>
+
+<section id="assistant" class="sec">
+  <header class="sec-h"><div class="sec-num">03</div><div><div class="sec-k">Hands-on · Connectors</div><h2>실습 2 · 장난감을 ‘나만의 비서’로</h2></div></header>
+  <p>그런데 귀엽기만 하다면 굳이 매일 켜 둘 이유가 없습니다. 그래서 이번에는 실제로 도움이 되는 기능을 덧붙여 봅니다. 클로드에는 다른 서비스를 연결해 쓸 수 있는 ‘커넥터(Connector)’라는 기능이 있습니다. 이것으로 구글 캘린더와 Gmail을 연결해, 회의 5분 전이나 새 메일이 왔을 때 캐릭터가 말풍선으로 알려 주도록 만들어 보겠습니다.</p>
+  <figure class="prompt"><figcaption><span class="dot"></span>같은 대화에서 이어서 요청하세요<button class="copy" type="button" aria-label="요청 문장 복사">복사</button></figcaption><blockquote>구글 캘린더와 Gmail을 연결해서, 회의 5분 전이나 새 메일이 왔을 때 캐릭터가 말풍선으로 알려 주게 해 줘.</blockquote></figure>
+  <aside class="note note-key"><div class="note-h"><span class="note-i" aria-hidden="true">★</span>다시 설치할 필요가 없습니다</div><p>앱을 만들었던 그 대화에서 고쳐 달라고 하면, 이미 설치해 둔 앱도 함께 바뀝니다. 기능을 덧붙일 때마다 처음부터 다시 설치하지 않아도 됩니다.</p></aside>
+  <h3>연결 과정</h3>
+  <ol class="steps"><li><span class="step-n">1</span><div><strong>추천 커넥터 연결</strong><p>커넥터를 미리 연결해 두지 않았어도 괜찮습니다. 요청을 입력하면 클로드가 필요한 커넥터(Gmail, 구글 캘린더)를 추천해 줍니다. 각각 ‘연결’을 누릅니다.</p></div></li><li><span class="step-n">2</span><div><strong>“연결했어”라고 알리기</strong><p>연결을 마쳤으면 “연결했어”라고 입력하고 Enter를 누릅니다.</p></div></li><li><span class="step-n">3</span><div><strong>변경 사항 허용</strong><p>바탕 화면에 설치해 둔 앱에서 ‘변경 사항을 허용하겠느냐’는 창이 뜹니다. ‘허용’을 누릅니다.</p></div></li><li><span class="step-n">4</span><div><strong>실제로 시험해 보기</strong><p>연결된 계정으로 메일을 한 통 보내 봅니다. 곧바로 캐릭터가 “○○님에게 메일이 왔어요”라고 알려 주고, ‘열기’를 누르면 방금 받은 메일이 열립니다. 클로드에게 5분 뒤 회의를 하나 잡아 달라고 해서 캘린더 알림도 확인합니다.</p></div></li></ol>
+  <blockquote class="pull">처음에는 화면을 돌아다니는 캐릭터였을 뿐인데, 이제는 일정과 메일까지 챙겨 주는 작은 비서가 되었습니다.</blockquote>
+</section>
+
+<section id="case" class="sec">
+  <header class="sec-h"><div class="sec-num">04</div><div><div class="sec-k">Case Study</div><h2>해외 사례 · 아침을 여는 ‘데일리 브리프’</h2></div></header>
+  <p>해외에서 실제로 쓰이고 있는 앱도 하나 살펴보겠습니다. 한 해외 크리에이터가 만든 ‘데일리 브리프(Daily Brief)’라는 앱입니다. 아침에 이 앱을 열면 오늘 회의가 몇 개인지, 어떤 일을 해야 하는지 한눈에 볼 수 있습니다.</p>
+  <ul class="bullets"><li>오늘의 회의 개수와 해야 할 일을 한 화면에 정리합니다.</li><li>시간이 겹치는 회의는 따로 표시해 줍니다.</li><li>무려 여덟 번이나 미룬 할 일까지 찾아내 알려 줍니다.</li></ul>
+  <p>출근하면 메일을 열고, 캘린더를 열고, 메신저를 열어 오늘 할 일을 하나씩 확인하는 분이 많을 것입니다. 이 앱은 그 과정을 하나로 모아 놓았습니다. 쉽게 말해 자기만의 AI 비서를 만든 셈입니다.</p>
+  <aside class="note note-info"><div class="note-h"><span class="note-i" aria-hidden="true">ⓘ</span>비교해 보면</div><p>비슷하게 일정을 관리해 주는 구독 서비스 ‘선사마(Sunsama)’는 한 달에 22달러를 받습니다(영상 기준). 물론 기능이 똑같지는 않습니다. 하지만 이 크리에이터는 자신에게 꼭 필요한 기능만 골라 직접 만들어 쓰고 있습니다.</p></aside>
+</section>
+
+<section id="editor" class="sec">
+  <header class="sec-h"><div class="sec-num">05</div><div><div class="sec-k">Hands-on · Video Editor</div><h2>실습 3 · 가장 귀찮은 일을 맡기다</h2></div></header>
+  <p>이번에는 매일 하는 일 가운데 가장 귀찮은 일을 해결하는 앱을 만들어 봅니다. 유튜브 영상을 만들 때 가장 손이 많이 가는 작업은 단연 ‘컷 편집’입니다. 촬영하다 보면 같은 말을 두 번 하기도 하고, 아무 말 없이 흘러가는 구간도 있으며, 말하다가 틀리는 경우도 생깁니다. 편집할 때는 이런 부분을 하나하나 찾아 직접 잘라 내야 합니다.</p>
+  <p>그래서 영상 파일만 넣으면 잘라 낼 부분을 알아서 찾아 주고, 완성된 영상으로 쇼츠까지 만들어 주는 앱을 만들어 보기로 했습니다.</p>
+  <figure class="prompt"><figcaption><span class="dot"></span>클로드에게 이렇게 말해 보세요<button class="copy" type="button" aria-label="요청 문장 복사">복사</button></figcaption><blockquote>영상 편집 앱을 만들어 줘. 영상 파일을 끌어다 놓으면 두 단계로 작업해 줘.<br>1단계: 컷 편집 — 같은 말을 반복한 부분, 말이 없는 구간, 말실수를 찾아 잘라 줘.<br>2단계: 편집본에서 하이라이트를 골라 쇼츠로 만들고 폴더에 저장해 줘.</blockquote></figure>
+  <p>앱이 만들어지면 아티팩트 제목을 눌러 ‘앱으로 설치’를 선택합니다(화면의 ‘데스크톱 앱으로 설치’ 버튼을 눌러도 됩니다). 설치가 끝나면 편집하고 싶은 영상 파일을 앱에 넣기만 하면 됩니다.</p>
+  <div class="stats n3"><div class="stat"><div class="stat-v">26분</div><div class="stat-l">촬영 원본</div></div><div class="stat"><div class="stat-v">18분 41초</div><div class="stat-l">컷 편집 결과</div></div><div class="stat"><div class="stat-v">쇼츠 3개</div><div class="stat-l">하이라이트 자동 추출</div></div></div>
+  <p>26분짜리 원본이 컷 편집을 거쳐 18분 41초로 줄었습니다. ‘완성본 폴더에 저장’을 누르고 폴더를 열어 보면, 컷 편집된 영상이 잘 저장되어 있습니다. 그 아래에는 AI가 편집본에서 하이라이트로 삼기 좋은 지점을 골라 만든 쇼츠도 함께 저장되어 있습니다. 쇼츠는 원래 영상의 형식을 그대로 두고 위쪽에 제목을 얹은 템플릿 형태로 깔끔하게 만들어졌습니다.</p>
+  <p>이렇게 원본 영상 하나로 1차 컷 편집본과 쇼츠 세 개를 한꺼번에 얻는 편집 앱을 금세 만들었습니다. 물론 아직 사람이 전혀 확인하지 않아도 될 수준은 아닙니다. 그래도 처음부터 모든 구간을 직접 찾아 편집하던 수고는 크게 줄었습니다.</p>
+  <aside class="note note-tip"><div class="note-h"><span class="note-i" aria-hidden="true">💡</span>왜 직접 만드는 것이 좋을까</div><p>어디서 사려고 해도 내 편집 방식에 꼭 맞는 프로그램은 찾기 어렵습니다. 이제는 내가 일하는 방식에 맞춰 프로그램을 직접 만들 수 있습니다.</p></aside>
+</section>
+
+<section id="why" class="sec">
+  <header class="sec-h"><div class="sec-num">06</div><div><div class="sec-k">The Shift</div><h2>왜 “스타트업 1,000개를 죽였다”는 말이 나왔을까</h2></div></header>
+  <p>지금까지는 필요한 기능이 생기면 먼저 앱부터 검색했습니다. 그중 그나마 나에게 맞는 앱을 골라 돈을 내고 썼습니다. 그런데 막상 기능이 열 개 있어도 실제로 쓰는 것은 두세 개뿐인 경우가 많았습니다.</p>
+  <p>이제는 그 두세 개의 기능만 담은 앱을 직접 만들어 쓸 수 있습니다. 매일 파일을 정리해 주는 앱, 영상에서 쇼츠를 잘라 주는 앱처럼 한 가지 일을 해 주며 매달 구독료를 받던 서비스들이 영향을 받을 수 있다는 이야기가 나오는 이유가 여기에 있습니다.</p>
+  <div class="tbl-wrap"><table><thead><tr><th></th><th>지금까지</th><th>이제부터</th></tr></thead><tbody><tr><td>시작</td><td>앱 스토어에서 검색</td><td>클로드에게 말로 요청</td></tr><tr><td>선택</td><td>그나마 맞는 앱을 고름</td><td>필요한 기능만 골라 만듦</td></tr><tr><td>비용</td><td>매달 구독료 지불</td><td>무료 요금제로도 가능</td></tr><tr><td>기능</td><td>열 개 중 두세 개만 사용</td><td>쓰는 기능만 담음</td></tr><tr><td>관계</td><td>사람이 프로그램에 맞춤</td><td>프로그램을 사람에게 맞춤</td></tr></tbody></table></div>
+  <blockquote class="pull">지금까지는 우리가 프로그램에 맞춰 일했다면, 이제는 프로그램을 우리에게 맞춰 만들 수 있게 되었습니다.</blockquote>
+</section>
+
+<section id="money" class="sec">
+  <header class="sec-h"><div class="sec-num">07</div><div><div class="sec-k">Monetization</div><h2>이것으로 어떻게 돈을 벌 수 있을까</h2></div></header>
+  <p>거꾸로 생각하면, 이 변화는 우리에게 새로운 기회가 될 수도 있습니다. 영상이 제시하는 가장 좋은 방법은 ‘앱을 만드는 방법’을 파는 것입니다.</p>
+  <h3>해외 사례: 프로그램은 무료, 노하우는 유료</h3>
+  <p>앞서 ‘데일리 브리프’를 만든 크리에이터는 자신이 쓰려고 만든 AI 영상 편집 프로그램을 무료로 공개했습니다. 대신 그 프로그램을 쓰는 방법과 편집 효과 51개를 묶어 97달러에 팔고 있습니다. 프로그램 자체는 공짜이지만, 처음 쓰는 사람이 더 쉽고 빠르게 활용하도록 돕는 자료를 파는 것입니다.</p>
+  <div class="stats n3"><div class="stat"><div class="stat-v">무료</div><div class="stat-l">프로그램 공개</div></div><div class="stat"><div class="stat-v">효과 51개</div><div class="stat-l">사용법과 함께 묶음</div></div><div class="stat"><div class="stat-v">97달러</div><div class="stat-l">가이드 판매가</div></div></div>
+  <aside class="note note-info"><div class="note-h"><span class="note-i" aria-hidden="true">ⓘ</span>참고할 점</div><p>실제로 얼마를 벌었는지는 확인되지 않았습니다. 또 이 사례는 Claude 앱이 아니라 ‘클로드 코드(Claude Code)’로 만든 프로그램입니다. 그래도 수익을 내는 방식 자체는 충분히 참고할 만합니다.</p></aside>
+  <h3>Claude 앱에 적용한다면</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>무료로 공개</th><th>유료로 판매</th></tr></thead><tbody><tr><td>앱을 만드는 기본 요청 문장</td><td>특정 직업·업종에 맞게 다듬은 요청 문장</td></tr><tr><td>간단한 사용 예시</td><td>설치 방법과 활용 안내</td></tr><tr><td></td><td>앱 안에 들어가야 할 핵심 로직</td></tr></tbody></table></div>
+  <aside class="note note-key"><div class="note-h"><span class="note-i" aria-hidden="true">★</span>결국 중요한 것</div><p>앞으로는 앱을 만드는 기술보다, 사람들이 어떤 일에서 불편을 느끼는지 아는 것이 더 중요해질 수 있습니다.</p></aside>
+</section>
+
+<section id="start" class="sec">
+  <header class="sec-h"><div class="sec-num">08</div><div><div class="sec-k">Wrap-up</div><h2>정리 · 오늘 바로 시작해 보세요</h2></div></header>
+  <p>오늘은 Claude 앱으로 컴퓨터 화면에 사는 작은 비서와 영상을 편집해 주는 앱까지 직접 만들어 보았습니다. 직접 만들어 보니, 이제는 필요한 앱이 있을 때 무조건 검색부터 할 필요는 없겠다는 생각이 듭니다.</p>
+  <blockquote class="pull">컴퓨터를 쓰다가 “아, 이거 또 해야 하네” 싶은 일이 생기면, 클로드에게 한번 만들어 달라고 해 보세요. 생각보다 훨씬 간단하게 해결될지도 모릅니다.</blockquote>
+  <h3>첫 앱을 위한 체크리스트</h3>
+  <ul class="check"><li><label><input type="checkbox" data-k="c0"><span>클로드 데스크톱 앱을 최신 버전으로 업데이트했다.</span></label></li><li><label><input type="checkbox" data-k="c1"><span>매일 반복하는 귀찮은 일을 하나 골랐다.</span></label></li><li><label><input type="checkbox" data-k="c2"><span>그 일을 클로드에게 한두 문장으로 설명해 요청했다.</span></label></li><li><label><input type="checkbox" data-k="c3"><span>결과물의 제목을 눌러 ‘앱으로 설치’를 했다.</span></label></li><li><label><input type="checkbox" data-k="c4"><span>필요하면 커넥터(Gmail·캘린더 등)를 연결했다.</span></label></li><li><label><input type="checkbox" data-k="c5"><span>고칠 점은 같은 대화에서 요청해 설치된 앱을 바로 개선했다.</span></label></li></ul>
+  <h3>용어 풀이</h3>
+  <dl class="gloss"><div><dt>아티팩트 (Artifact)</dt><dd>클로드가 대화 중에 만들어 화면 오른쪽에 보여 주는 결과물. 문서, 그림, 작은 프로그램 등이 될 수 있습니다.</dd></div><div><dt>Claude 앱</dt><dd>아티팩트를 내 컴퓨터에 설치한 것. 바탕 화면 아이콘으로 여느 프로그램처럼 실행합니다.</dd></div><div><dt>커넥터 (Connector)</dt><dd>Gmail, 구글 캘린더 같은 다른 서비스를 클로드에 연결해 주는 기능.</dd></div><div><dt>프롬프트 (Prompt)</dt><dd>클로드에게 하는 요청 문장. 구체적으로 쓸수록 원하는 결과에 가까워집니다.</dd></div><div><dt>컷 편집</dt><dd>영상에서 불필요한 부분(반복, 침묵, 말실수)을 잘라 내는 기본 편집.</dd></div><div><dt>쇼츠 (Shorts)</dt><dd>세로 화면의 1분 안팎 짧은 영상. 긴 영상의 하이라이트로 많이 만듭니다.</dd></div><div><dt>구독형 서비스</dt><dd>매달 일정한 요금을 내고 쓰는 소프트웨어 서비스.</dd></div></dl>
+</section>
+
+<section id="ministry" class="sec sec-extra">
+  <header class="sec-h"><div class="sec-num">+</div><div><div class="sec-k">Editor’s Note</div><h2>덧붙임 · 교회와 목회 현장에서는 이렇게</h2></div></header>
+  <p>영상 밖의 이야기이지만, 같은 원리를 작은 교회와 목회 현장에 적용해 볼 수 있습니다. 거창한 프로그램이 아니라 ‘매주 반복하는 수고’ 하나를 덜어 주는 앱이면 충분합니다.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>반복되는 수고</th><th>이런 앱을 요청해 보세요</th></tr></thead><tbody><tr><td>심방·예배·모임 일정 챙기기</td><td>캘린더를 연결해 심방 30분 전과 주중 모임 전에 알려 주는 ‘목회 일정 알리미’</td></tr><tr><td>성도 생일·기념일 기억하기</td><td>이번 주 생일과 기념일을 아침마다 보여 주고 축하 문자 초안을 써 주는 앱</td></tr><tr><td>주일 설교 영상 나누기</td><td>설교 영상을 넣으면 핵심 대목을 골라 1분 쇼츠로 만들어 주는 앱</td></tr><tr><td>주보·광고 정리</td><td>이번 주 광고 항목을 입력하면 주보 양식에 맞춰 정리해 주는 앱</td></tr></tbody></table></div>
+  <aside class="note note-tip"><div class="note-h"><span class="note-i" aria-hidden="true">💡</span>작게 시작하기</div><p>처음부터 완벽할 필요는 없습니다. 한 가지 일만 하는 작은 앱을 만들고, 써 보면서 같은 대화에서 하나씩 고쳐 나가면 됩니다. 성도의 개인 정보를 다룰 때는 꼭 필요한 정보만 쓰도록 주의하세요.</p></aside>
+</section>
+</main>
+
+<footer>
+  원본 영상 · 「클로드가 스타트업 1,000개를 죽였습니다 (Claude Apps 만들기부터 돈 버는 법까지)」<br>
+  잼피디의 바이브코딩 아카데미 · <a href="https://www.youtube.com/watch?v=ZrXrV3Uw_J4" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ZrXrV3Uw_J4</a><br>
+  이 문서는 영상 내용을 읽기 쉽게 재구성한 해설본입니다.
+</footer>
+<button class="totop" id="totop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.links a'));
+  var map={};links.forEach(function(a){map[a.dataset.id]=a});
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  var bar=document.getElementById('progress'),top=document.getElementById('totop');
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?y/h*100:0)+'%';
+    top.classList.toggle('show',y>600);
+    var cur=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('on',a.dataset.id===cur)});
+    if(cur&&map[cur]){var l=map[cur],box=l.parentNode;var off=l.offsetLeft-box.clientWidth/2+l.clientWidth/2;if(Math.abs(box.scrollLeft-off)>40)box.scrollTo({left:off,behavior:'smooth'})}
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+  document.querySelectorAll('.prompt .copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.closest('.prompt').querySelector('blockquote').innerText;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨 ✓';setTimeout(function(){b.textContent='복사'},1600)},function(){b.textContent='복사 실패'});
+    });
+  });
+  var store={};try{store=JSON.parse(localStorage.getItem('claude-app-check')||'{}')}catch(e){}
+  document.querySelectorAll('.check input').forEach(function(c){
+    c.checked=!!store[c.dataset.k];
+    c.addEventListener('change',function(){store[c.dataset.k]=c.checked;try{localStorage.setItem('claude-app-check',JSON.stringify(store))}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
