@@ -187,7 +187,7 @@ def build(out):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(C.TITLE)}</title>
 <meta name="description" content="{html.escape(C.SUBTITLE)} — {html.escape(C.TITLE)}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>{CSS}</style></head>
 <body>
 <nav class="nav" aria-label="목차"><a class="brand" href="#top">Aero<b>Band</b> <span class="long">기타 가이드</span></a>
