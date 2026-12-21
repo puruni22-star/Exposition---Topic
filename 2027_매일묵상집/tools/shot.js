@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
  const p=await b.newPage({viewport:{width:412,height:900},deviceScaleFactor:1});
  p.on('pageerror',e=>errs.push('ERR '+e.message)); p.on('console',m=>{if(m.type()==='error')errs.push('CON '+m.text());});
  const url='file://'+process.argv[2];
- await p.goto(url+'#2027-02-05'); await p.waitForTimeout(500);
+ await p.goto(url+'#2027-02-10'); await p.waitForTimeout(500);
  await p.screenshot({path:process.argv[3]+'/s_qt.png',fullPage:true});
  await p.click('#showscript'); await p.waitForTimeout(200);
  await p.screenshot({path:process.argv[3]+'/s_player.png',clip:await (await p.$('#player')).boundingBox()});
