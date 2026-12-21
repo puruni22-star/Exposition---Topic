@@ -40,6 +40,10 @@ function readRefs(t){
   if(more){ more.replace(/\s*[,·]\s*(\d+)\s*[ab상하]?(?:\s*[-–—~∼]\s*(\d+)\s*[ab상하]?)?/g,function(m,x,y){ out+=', '+(y?sino(x)+' 절에서부터 '+sino(y)+' 절까지':sino(x)+' 절'); return ''; }); }
   var nx=str.charAt(off+all.length);
   var rest=str.slice(off+all.length,off+all.length+4);
+  // 조사가 바로 붙으면 '…에서부터 …까지' 대신 '…에서 …'로 읽어 '까지과'·'까지를' 같은 어색함을 피합니다.
+  if(!/^(입니다|이다|이며|이요|이라|까지)/.test(rest) && /^(의|에서|을|를|은|는|이|가|와|과|에|로|으로|도|만)/.test(rest) && /까지$/.test(out)){
+   out=out.replace(/에서부터 ([^,]*?)까지$/,'부터 $1').replace(/\s+$/,'');
+  }
   return ' '+out+(/^(입니다|이다|이며|이요|의|에서|을|를|은|는|이|가|와|과|에|로|으로|도|만|까지|이라|라)/.test(rest)?'':' ');
  });
 }
@@ -80,6 +84,8 @@ function normalize(text){
  t=t.replace(/(^|[^\d:])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d])/g,function(m,p,a,b){ if(+a>=1&&+a<=12&&+b>=1&&+b<=31) return p+month(a)+' '+sino(b)+' 일'; return m;});
  // 요일 괄호: 4일(월) → 사 일 월요일
  t=t.replace(/(일)\s*\(\s*([월화수목금토일])\s*\)/g,function(m,a,w){return a+' '+WDN[w];});
+ // 절 범위: 1장 43-51절 → 사십삼 절에서부터 오십일 절까지
+ t=t.replace(/(\d+)\s*[-–~∼〜]\s*(\d+)\s*절(?=(과|와|을|를|이|가|은|는|의|에|로|으로|도|만)?)/g,function(m,a,b,pt){ return pt? sino(a)+' 절부터 '+sino(b)+' 절' : sino(a)+' 절에서부터 '+sino(b)+' 절까지'; });
  // 범위: 70~80대, 1~16절
  var RCN=addAll(CNT.concat(['대','배']));
  t=t.replace(/(\d+)\s*[~∼〜]\s*(\d+)\s*(?=([가-힣%]*))/g,function(m,a,b,next){
