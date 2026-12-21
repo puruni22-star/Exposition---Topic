@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 import sys, html
-import extra, content
+import importlib
+W=importlib.import_module(sys.argv[2] if len(sys.argv)>2 else 'w0118')
 E=lambda s: html.escape(s, quote=False)
-DAYS=content.DAYS
-LECT=[("지난 주일 · 1월 17일","주현절 후 제2주일",["사무엘상 3:1-10(11-20)","시편 139:1-6, 13-18","고린도전서 6:12-20","요한복음 1:43-51"]),
-      ("주간 매일 본문 · 1월 18–20일","월–수",["시편 86","사무엘상 9:27–10:8","고린도후서 6:14–7:1","사무엘상 15:10-31","사도행전 5:1-11","창세기 16:1-14","누가복음 18:15-17"]),
-      ("주간 매일 본문 · 1월 21–22일","목–금 (다음 주일 준비)",["시편 62:5-12","예레미야 19:1-15","요한계시록 18:1-10","예레미야 20:7-13","요한계시록 18:11-20"]),
-      ("다가오는 주일 · 1월 24일","주현절 후 제3주일",["요나 3:1-5, 10","시편 62:5-12","고린도전서 7:29-31","마가복음 1:14-20"])]
+DAYS=W.DAYS
+M=W.META
+LECT=M['lect']
 CSS=r"""
 :root{--ink:#1f2430;--ink2:#555d6e;--line:#e6e2d8;--paper:#fffdf8;--bg:#f6f3ec;--navy:#1d2a4d;--gold:#b8892d;--gold2:#f3e6c4;
  --mon:#6d3fd1;--mon-bg:#f1ecfd;--tue:#d4571a;--tue-bg:#fff3ea;--wed:#1b8a4a;--wed-bg:#ecf8f0;--thu:#2557c9;--thu-bg:#ecf2fe;--fri:#b07a06;--fri-bg:#fdf6e1}
@@ -156,53 +155,47 @@ doc=f'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>주현절 후 제2주간 매일 묵상집 | 지석교회</title>
+<title>{M["name"]} 매일 묵상집 | 지석교회</title>
 <meta name="claude:search" content="교회 소그룹을 위한 한 주간 매일 묵상 자료집입니다. 월요일부터 금요일까지 날짜별로 성경 배경, 원어 설명, 말씀 묵상, 웨슬리 신학, 나눔 질문, 실천, 기도문이 이어집니다. 상단 고정 날짜 탭을 눌러 각 날로 이동하며, 남색 표지와 요일별 색 배너로 꾸민 인쇄용 문서입니다. 큐티 책자, 속회 교재와 비슷합니다.">
-<meta name="description" content="기독교대한감리회 지석교회 주현절 후 제2주간(2027년 1월 18일~22일) 매일 묵상집">
+<meta name="description" content="기독교대한감리회 지석교회 {M["name"]}({M["desc_period"]}) 매일 묵상집">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
-<nav class="top" aria-label="날짜별 묵상 바로가기"><div class="in"><div class="brand">지석교회<small>주현절 후 제2주간</small></div><div class="scroll" id="navs">{"".join(nav)}</div></div><div id="prog"></div></nav>
+<nav class="top" aria-label="날짜별 묵상 바로가기"><div class="in"><div class="brand">지석교회<small>{M["name"]}</small></div><div class="scroll" id="navs">{"".join(nav)}</div></div><div id="prog"></div></nav>
 <main>
 <section class="page" id="cover">
- <div class="hero">{HERO_SVG}
+ <div class="hero">{M.get("hero_svg",HERO_SVG)}
   <span class="kicker">기독교대한감리회 지석교회 · 2027</span>
-  <h1>주현절 후 제2주간 매일 묵상집</h1>
-  <p class="sub">와서 보라, <b>하늘이 열리는 은혜</b><br>부르심을 따라 걷는 한 주</p>
+  <h1>{M["name"]} 매일 묵상집</h1>
+  <p class="sub">{M["sub_html"]}</p>
  </div>
  <div class="cover-body">
-  <div class="meta"><div><span>기간</span><b>2027년 1월 18일(월) ~ 1월 22일(금)</b></div><div><span>교회</span><b>지석교회 ✝ 강화군 교동면</b></div><div><span>담임목사</span><b>김태희 목사</b></div></div>
-  <div class="cover-quote serif">“이보다 더 큰 일을 보리라 …<br>하늘이 열리고 하나님의 사자들이<br>인자 위에 오르락내리락 하는 것을 보리라”<small>(요한복음 1:50-51)</small></div>
-  <p class="note"><em>이 자료는 지석교회 속회의 소그룹 나눔과 성도님들의 매일 묵상을 위해 준비되었습니다.<br>지난 주일 설교 「와서 보라, 하늘이 열리는 은혜」(요 1:43-51)에서 시작하여 다가오는 주일 말씀(막 1:14-20)으로 이어집니다.</em></p>
+  <div class="meta"><div><span>기간</span><b>{M["period"]}</b></div><div><span>교회</span><b>지석교회 ✝ 강화군 교동면</b></div><div><span>담임목사</span><b>김태희 목사</b></div></div>
+  <div class="cover-quote serif">{M["quote_html"]}<small>({M["quote_ref"]})</small></div>
+  <p class="note"><em>이 자료는 지석교회 속회의 소그룹 나눔과 성도님들의 매일 묵상을 위해 준비되었습니다.<br>{M["note_html"]}</em></p>
   <h2 class="sec">이번 주 묵상 차례</h2>
   <table class="tbl"><thead><tr><th>요일 (날짜)</th><th>주제</th><th>중심 본문</th><th>웨슬리 신학</th></tr></thead><tbody>{toc}</tbody></table>
   <h2 class="sec">이번 주간 성서정과 본문</h2>
   <div class="lect">{lect}</div>
-  <p class="wq">“세계는 나의 교구다.” — 존 웨슬리</p>
+  <p class="wq">{M["wq"]}</p>
  </div>
 </section>
 {"".join(day_html(i,d) for i,d in enumerate(DAYS))}
 <section class="page" id="back">
  <h2>이 한 주를 마치며</h2>
- <p class="lead">무화과나무 아래의 나다나엘을 보셨던 주님의 눈길로 시작한 닷새의 묵상 여정이 이렇게 마무리됩니다. 먼저 찾아오시는 은혜, 어린아이처럼 받는 의롭다 하심, 새 마음을 주시는 거듭남, 정직한 성전으로 살아가는 성화, 그리고 이웃에게 흘러가는 완전한 사랑까지 — 하늘이 열리는 은혜는 이제 우리의 발걸음을 통해 교동의 마을로 흘러가야 합니다.</p>
+ <p class="lead">{M["back_lead"]}</p>
  <div class="wesley-box" style="text-align:center;max-width:600px;margin:0 auto">
   <p class="quote-eng">“The best of all is, God is with us!”</p>
   <p class="quote-kor" style="font-size:1.15rem">“가장 좋은 것은, 하나님께서 우리와 함께 계신다는 것입니다!”</p>
   <p style="margin:0;color:#6b6480;font-size:.92rem">— 존 웨슬리의 임종 고백 (1791)</p>
  </div>
- <div class="invite">
-  <h3>🕊️ 이번 주일, 기쁨으로 뵙겠습니다!</h3>
-  <p><b>1월 24일 주현절 후 제3주일</b> · 마가복음 1:14-20</p>
-  <p>“나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라”</p>
-  <p style="margin-top:.8rem;color:#dbe3f6">이번 주 기도하며 초청한 이웃의 손을 잡고 함께 오십시오.<br>“와서 보라” — 우리가 함께 드리는 예배가 이 마을의 하늘을 여는 시간이 될 것입니다.</p>
- </div>
- <p class="serif" style="margin-top:2.4rem;font-style:italic;color:#8a8576">강 건너 북녘 하늘까지 열리는 그날을 바라보며,<br>오늘도 교동에서 기도의 등불을 밝힙니다.</p>
+{M["invite_html"]}
  <p class="sign">기독교대한감리회 <b>지석교회</b><br>담임목사 <b>김태희</b> 드림</p>
 </section>
 </main>
-<footer>지석교회 주현절 후 제2주간 매일 묵상집 · 2027. 1. 18 – 1. 22<br>성경 인용은 개역개정을 바탕으로 하였으며, 찬송은 21세기 찬송가 번호입니다.</footer>
+<footer>지석교회 {M["name"]} 매일 묵상집 · {M["short_period"]}<br>성경 인용은 개역개정을 바탕으로 하였으며, 찬송은 21세기 찬송가 번호입니다.</footer>
 <button id="totop" aria-label="맨 위로">↑</button>
 <script>
 {{
