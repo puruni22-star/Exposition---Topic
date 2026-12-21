@@ -1,21 +1,20 @@
 # 주간 묵상집(content.py 형식)을 앱 data.json에 합칩니다.
-# 사용: python3 add_week.py <content 폴더> <data.json>
-import sys, json, re
+# 사용: python3 add_week.py <주간 모듈 폴더> <data.json> [모듈명, 기본 w0118]
+import sys, json, re, importlib
 sys.path.insert(0, sys.argv[1])
-import extra, content
+W = importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else 'w0118')
+M = W.META
 P = sys.argv[2]
 D = json.load(open(P, encoding='utf-8'))
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
 WD = {'월요일':'월','화요일':'화','수요일':'수','목요일':'목','금요일':'금'}
-start = '2027-01-18'
+start = M['start']
 D['weeks'] = [w for w in D['weeks'] if w['start'] != start]
-D['weeks'].append({'start': start, 'name': '주현절 후 제2주간', 'motto': '와서 보라, 하늘이 열리는 은혜',
-  'h1': '주현절 후 제2주간 매일 묵상집',
-  'verse': {'text': '하늘이 열리고 하나님의 사자들이 인자 위에 오르락내리락 하는 것을 보리라', 'ref': '요한복음 1:51'},
-  'file': '2027_주간묵상집/270118_지석교회_주현절후제2주간_매일묵상집.html'})
+D['weeks'].append({'start': start, 'name': M['name'], 'motto': M['motto'],
+  'h1': M['name'] + ' 매일 묵상집', 'verse': M['app_verse'], 'file': M['file']})
 D['weeks'].sort(key=lambda w: w['start'])
 new = []
-for d in content.DAYS:
+for d in W.DAYS:
     m, dd = re.findall(r'\d+', d['date'])
     date = '2027-%02d-%02d' % (int(m), int(dd))
     no, name, ly = d['hymn_s']; no2, name2 = d['hymn_e']
