@@ -40,7 +40,7 @@ function block(b) {
   throw Error(JSON.stringify(b));
 }
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const chapter = c => [H([new D.Bookmark({ id: c.id, children: [...(c.num ? [new D.TextRun({ text: c.num + '  ', color: GREEN })] : []), new D.TextRun(c.title)] })], 'Heading1', ['overview', 'check', 'prompts'].includes(c.id) ? { pageBreakBefore: true } : { spacing: { before: 760, after: 100 }, border: { top: { ...rule(INK, 18), space: 14 } } }),
+const chapter = c => [H([new D.Bookmark({ id: c.id, children: [...(c.num ? [new D.TextRun({ text: c.num + '  ', color: GREEN })] : []), new D.TextRun(c.title)] })], 'Heading1', ['overview', 'check', 'terms'].includes(c.id) ? { pageBreakBefore: true } : { spacing: { before: 760, after: 100 }, border: { top: { ...rule(INK, 18), space: 14 } } }),
   ...(c.at ? [P([link(`영상 ${mmss(c.at)}부터 보기`, `${C.video}?t=${c.at}`, { size: 19 })], { keepNext: true, spacing: { before: 0, after: 200 } })] : []), ...c.blocks.flatMap(block)];
 // 표지: 한 페이지를 채우는 짙은 초록 면
 const CW = 11906, CH = 16838;
