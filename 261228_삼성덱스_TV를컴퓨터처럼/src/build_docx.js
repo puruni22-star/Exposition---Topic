@@ -24,7 +24,7 @@ function table({ head, rows, w }) {
 }
 function block(b, i, all) {
   const next = all[i + 1];
-  if (b.p) return [P(b.p, { keepNext: !!(next && (next.table || next.fig)) })];
+  if (b.p) return [P(b.p, { keepNext: !!next && !!next.table && b.p.length < 40 })];
   if (b.h) return [H(runs(b.h), 'Heading2')];
   if (b.fig) return [new D.Paragraph({ children: [png(b.fig, b.fig === 'compare' ? 620 : 430, b.fig === 'compare' ? '미러링은 휴대전화 화면을 그대로 비추고, 덱스는 바탕 화면에 여러 창을 연다' : '빠른 설정창의 DeX 버튼 위치 예시')], alignment: 'center', spacing: { before: 140, after: 180, line: 240, lineRule: 'auto' } })];
   if (b.list) return b.list.map((x, i) => P(x, { keepNext: i < b.list.length - 1, numbering: { reference: 'dot', level: 0 }, spacing: { before: 0, after: 40 } }));
